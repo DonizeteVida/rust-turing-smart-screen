@@ -1,5 +1,6 @@
 use jni::objects::{JClass, JList, JString};
 use jni::{EnvUnowned, jni_sig, jni_str};
+use turingsmartscreen::Display;
 
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_com_turing_smart_screen_TuringSmartScreen_helloWorld<'local>(
@@ -24,6 +25,14 @@ pub extern "system" fn Java_com_turing_smart_screen_TuringSmartScreen_getSerialD
             let stub_device = JString::from_str(env, "Stub device")?;
 
             list.add(env, &stub_device)?;
+
+            let ports =
+                Display::available_ports().map_err(|e| jni::errors::Error::JavaException)?;
+
+            for port in ports {
+                let port_string = JString::from_str(env, &port.port_name)?;
+                list.add(env, &port_string)?;
+            }
 
             Ok(list)
         })
