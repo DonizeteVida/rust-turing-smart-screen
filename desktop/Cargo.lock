@@ -250,6 +250,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "image",
+ "serialport",
  "turingsmartscreen",
 ]
 
@@ -1044,7 +1045,6 @@ name = "turingsmartscreen"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "serialport",
 ]
 
 [[package]]

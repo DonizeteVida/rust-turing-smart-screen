@@ -1,5 +1,4 @@
 use anyhow::Result;
-use serialport::{SerialPort, SerialPortType};
 
 enum DisplayCommand {
     Clear = 102,
@@ -9,44 +8,18 @@ enum DisplayCommand {
 }
 
 #[derive(Debug)]
-pub struct Display {
+pub struct Display<W: std::io::Write> {
     pub width: u16,
     pub height: u16,
-    conn: Box<dyn SerialPort>,
+    writer: W,
 }
 
-#[derive(Debug)]
-pub struct PortInfo {
-    pub port_name: String,
-    pub serial_number: Option<String>,
-}
-
-impl Display {
-    pub fn available_ports() -> Result<Vec<PortInfo>> {
-        let available_ports = serialport::available_ports()?;
-
-        let turing_devices = available_ports
-            .into_iter()
-            .map(|info| PortInfo {
-                port_name: info.port_name.to_owned(),
-                serial_number: if let SerialPortType::UsbPort(ref info) = info.port_type {
-                    info.serial_number.clone()
-                } else {
-                    None
-                },
-            })
-            .collect::<Vec<_>>();
-
-        Ok(turing_devices)
-    }
-
-    pub fn new(port_info: PortInfo, width: u16, height: u16) -> Result<Self> {
-        let conn = serialport::new(port_info.port_name, 115_200).open()?;
-
+impl<W: std::io::Write> Display<W> {
+    pub fn new(writer: W, width: u16, height: u16) -> Result<Self> {
         Ok(Self {
             width,
             height,
-            conn,
+            writer,
         })
     }
 
@@ -55,7 +28,7 @@ impl Display {
             println!("{:?}", bytes.to_ascii_lowercase());
         }
 
-        Ok(self.conn.write_all(bytes)?)
+        Ok(self.writer.write_all(bytes)?)
     }
 
     fn send_statefull_command(
