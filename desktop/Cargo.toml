@@ -5,6 +5,6 @@ edition = "2024"
 
 [dependencies]
 turingsmartscreen = { version = "0.1.0", path = ".." }
-serialport = "4.10.0"
+serialport = "4.10.1"
 anyhow = "1.0.104"
 image = "0.25.10"
