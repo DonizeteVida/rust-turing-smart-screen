@@ -1,17 +1,17 @@
 # Environment
-```bash
+```sh
 rustup target add \
     aarch64-linux-android \
     armv7-linux-androideabi \
     x86_64-linux-android \
     i686-linux-android
 ```
-```bash
+```sh
 cargo install cargo-ndk
 ```
 
 # Build
-```bash
+```sh
 cargo ndk \
     -t aarch64-linux-android \
     -t armv7-linux-androideabi \
@@ -21,8 +21,8 @@ cargo ndk \
     build --release
 ```
 
-```bash
-cp -r jniLibs $YOUR_OWN_PATH/android-turing-smart-screen/turingsmartscreen/src/main/
+```sh
+cp -r jniLibs /run/media/doni/external/GITHUB/android-turing-smart-screen/turingsmartscreen/src/main/
 ```
 
 Be happy :)

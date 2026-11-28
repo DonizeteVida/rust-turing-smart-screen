@@ -8,6 +8,10 @@ name = "turingsmartscreenandroid"
 crate-type = ["cdylib"]
 
 [dependencies]
-anyhow = "1.0.104"
-jni = "0.22.4"
 turingsmartscreen = { version = "0.1.0", path = ".." }
+log = "0.4.35"
+android_logger = "0.15.1"
+anyhow = "1.0.105"
+jni = "0.22.4"
+nusb = "0.2.9"
+rand = "0.10.4"
