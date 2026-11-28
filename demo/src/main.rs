@@ -41,9 +41,7 @@ fn main() -> Result<()> {
 
     let usb_35_inchip_port = available_ports
         .into_iter()
-        .filter(|port_info| port_info.serial_number.as_deref() == Some("USB35INCHIPSV2"))
-        .collect::<Vec<_>>()
-        .pop()
+        .find(|port_info| port_info.serial_number.as_deref() == Some("USB35INCHIPSV2"))
         .context("USB35INCHIPSV2 not found")?;
 
     let mut display = Display::new(usb_35_inchip_port, DISPLAY_WIDTH, DISPLAY_HEIGHT)?;
